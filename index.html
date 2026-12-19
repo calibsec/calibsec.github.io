@@ -1,0 +1,867 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CalibSec — Web & API Security Audits</title>
+  <link rel="icon" type="image/png" href="favicon.png" />
+  <link rel="apple-touch-icon" href="favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #08090a;
+      --surface: #111214;
+      --surface-elevated: #17181c;
+      --border: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(255, 255, 255, 0.16);
+      --text: #f4f4f6;
+      --text-secondary: #9a9da6;
+      --text-tertiary: #5d606a;
+      --accent: #f4f4f6;
+      --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-display: "Space Grotesk", -apple-system, sans-serif;
+      --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html {
+      scroll-behavior: smooth;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      background:
+        radial-gradient(ellipse 80% 50% at 50% -20%, rgba(255, 255, 255, 0.06), transparent),
+        var(--bg);
+      font-size: 15px;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(8, 9, 10, 0.78);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 60px;
+    }
+
+    .logo {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1rem;
+      letter-spacing: -0.02em;
+      color: var(--text);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo img {
+      height: 26px;
+      width: auto;
+      border-radius: 4px;
+      display: block;
+    }
+
+    nav {
+      display: flex;
+      gap: 28px;
+    }
+
+    nav a {
+      font-size: 0.84rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      text-decoration: none;
+      transition: color 0.15s ease;
+    }
+
+    nav a:hover { color: var(--text); }
+
+    /* Hero */
+    .hero {
+      padding: 104px 0 88px;
+    }
+
+    .eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--text-secondary);
+      margin-bottom: 20px;
+    }
+
+    h1 {
+      font-family: var(--font-display);
+      font-size: clamp(2.4rem, 5.2vw, 3.6rem);
+      font-weight: 600;
+      line-height: 1.06;
+      letter-spacing: -0.04em;
+      max-width: 680px;
+      margin-bottom: 22px;
+      color: var(--text);
+    }
+
+    .hero-sub {
+      font-size: 1.08rem;
+      line-height: 1.6;
+      color: var(--text-secondary);
+      max-width: 540px;
+      margin-bottom: 36px;
+    }
+
+    .btn-row {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 44px;
+      padding: 0 24px;
+      background: var(--text);
+      color: var(--bg);
+      font-weight: 600;
+      font-size: 0.88rem;
+      border-radius: 7px;
+      text-decoration: none;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+
+    .btn-primary:hover { opacity: 0.9; transform: translateY(-1px); }
+
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 44px;
+      padding: 0 22px;
+      background: rgba(255, 255, 255, 0.03);
+      color: var(--text);
+      font-weight: 500;
+      font-size: 0.88rem;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      text-decoration: none;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--border-strong);
+      background: rgba(255, 255, 255, 0.06);
+    }
+
+    /* Section Header */
+    section {
+      padding: 72px 0;
+      border-top: 1px solid var(--border);
+      scroll-margin-top: 72px;
+    }
+
+    .section-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 40px;
+    }
+
+    .kicker {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--text-tertiary);
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    h2 {
+      font-family: var(--font-display);
+      font-size: 1.85rem;
+      font-weight: 600;
+      letter-spacing: -0.03em;
+      color: var(--text);
+      line-height: 1.15;
+    }
+
+    /* Interactive Process Timeline */
+    .process-shell {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .timeline {
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+
+    .timeline::before {
+      content: "";
+      position: absolute;
+      left: 15px;
+      top: 18px;
+      bottom: 18px;
+      width: 1px;
+      background: var(--border);
+    }
+
+    .t-item {
+      position: relative;
+      display: flex;
+      gap: 18px;
+      padding: 16px 16px 16px 0;
+      border-radius: 10px;
+      cursor: pointer;
+      background: transparent;
+      border: 1px solid transparent;
+      text-align: left;
+      color: inherit;
+      font-family: inherit;
+      transition: background 0.18s ease, border-color 0.18s ease;
+    }
+
+    .t-item:hover {
+      background: rgba(255, 255, 255, 0.025);
+    }
+
+    .t-item.active {
+      background: var(--surface);
+      border-color: var(--border-strong);
+      padding-right: 18px;
+    }
+
+    .t-node {
+      position: relative;
+      z-index: 2;
+      flex-shrink: 0;
+      width: 31px;
+      height: 31px;
+      border-radius: 50%;
+      background: var(--bg);
+      border: 1px solid var(--border-strong);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--text-tertiary);
+      transition: all 0.2s ease;
+    }
+
+    .t-item.active .t-node {
+      background: var(--text);
+      color: var(--bg);
+      border-color: var(--text);
+      font-weight: 600;
+    }
+
+    .t-body {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .t-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+
+    .t-title {
+      font-family: var(--font-display);
+      font-size: 1rem;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+      color: var(--text-secondary);
+      transition: color 0.18s ease;
+    }
+
+    .t-item.active .t-title {
+      color: var(--text);
+    }
+
+    .t-time {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      color: var(--text-tertiary);
+      white-space: nowrap;
+    }
+
+    .t-desc {
+      font-size: 0.84rem;
+      color: var(--text-tertiary);
+      line-height: 1.5;
+      transition: color 0.18s ease;
+    }
+
+    .t-item.active .t-desc {
+      color: var(--text-secondary);
+    }
+
+    /* Live Artifact Preview Panel */
+    .stage-preview {
+      background: #0d0e11;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      position: sticky;
+      top: 84px;
+    }
+
+    .preview-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.02);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--text-tertiary);
+    }
+
+    .preview-dots {
+      display: flex;
+      gap: 6px;
+    }
+
+    .preview-dots span {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.14);
+    }
+
+    .preview-content {
+      padding: 22px;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      line-height: 1.7;
+      color: var(--text-secondary);
+      min-height: 270px;
+      white-space: pre-wrap;
+    }
+
+    .preview-content .k { color: var(--text); font-weight: 500; }
+    .preview-content .m { color: var(--text-tertiary); }
+
+    /* Currency Toggle */
+    .toggle {
+      display: inline-flex;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 3px;
+    }
+
+    .toggle button {
+      background: transparent;
+      border: none;
+      color: var(--text-secondary);
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 500;
+      padding: 6px 14px;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .toggle button.active {
+      background: var(--text);
+      color: var(--bg);
+    }
+
+    /* Pricing 3-Column Cards */
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      align-items: stretch;
+    }
+
+    .price-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 28px 24px;
+      display: flex;
+      flex-direction: column;
+      transition: border-color 0.2s ease;
+    }
+
+    .price-card:hover {
+      border-color: var(--border-strong);
+    }
+
+    .price-card.featured {
+      background: linear-gradient(180deg, #17181d 0%, #101114 100%);
+      border-color: rgba(255, 255, 255, 0.24);
+      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.35);
+    }
+
+    .plan-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .plan-name {
+      font-family: var(--font-display);
+      font-size: 1.05rem;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+    }
+
+    .badge {
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--bg);
+      background: var(--text);
+      padding: 3px 7px;
+      border-radius: 4px;
+      font-weight: 500;
+    }
+
+    .price-amount {
+      font-family: var(--font-display);
+      font-size: 1.85rem;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      color: var(--text);
+      margin-bottom: 6px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .price-cadence {
+      font-size: 0.8rem;
+      color: var(--text-tertiary);
+      margin-bottom: 20px;
+    }
+
+    .price-desc {
+      font-size: 0.86rem;
+      color: var(--text-secondary);
+      margin-bottom: 22px;
+      line-height: 1.5;
+    }
+
+    .features {
+      list-style: none;
+      margin-bottom: 28px;
+      flex-grow: 1;
+      border-top: 1px solid var(--border);
+      padding-top: 18px;
+    }
+
+    .features li {
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+      margin-bottom: 10px;
+      padding-left: 16px;
+      position: relative;
+    }
+
+    .features li::before {
+      content: "—";
+      position: absolute;
+      left: 0;
+      color: var(--text-tertiary);
+    }
+
+    .plan-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 40px;
+      border-radius: 6px;
+      font-size: 0.84rem;
+      font-weight: 500;
+      text-decoration: none;
+      border: 1px solid var(--border);
+      color: var(--text);
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .plan-btn:hover {
+      background: rgba(255, 255, 255, 0.06);
+      border-color: var(--border-strong);
+    }
+
+    .price-card.featured .plan-btn {
+      background: var(--text);
+      color: var(--bg);
+      border-color: var(--text);
+      font-weight: 600;
+    }
+
+    .price-card.featured .plan-btn:hover { opacity: 0.9; }
+
+    /* Sample Banner */
+    .banner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 24px;
+      padding: 32px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      flex-wrap: wrap;
+    }
+
+    .banner h3 {
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      margin-bottom: 6px;
+    }
+
+    .banner p {
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+      max-width: 480px;
+    }
+
+    /* Footer */
+    footer {
+      padding: 40px 0 64px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-size: 0.82rem;
+      color: var(--text-tertiary);
+    }
+
+    .footer-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .footer-brand img {
+      height: 16px;
+      width: auto;
+      border-radius: 2px;
+      opacity: 0.85;
+    }
+
+    footer a {
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-family: var(--font-mono);
+    }
+
+    footer a:hover { color: var(--text); }
+
+    @media (max-width: 820px) {
+      .process-shell { grid-template-columns: 1fr; }
+      .stage-preview { position: static; }
+      .pricing-grid { grid-template-columns: 1fr; }
+      .hero { padding: 72px 0 60px; }
+      nav { gap: 18px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="logo" href="index.html">
+        <img src="cs.png" alt="CalibSec logo" />
+        CalibSec
+      </a>
+      <nav>
+        <a href="#process">Process</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#sample">Sample</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="hero">
+      <div class="eyebrow">Application Security · Web &amp; API</div>
+      <h1>Manual security audits for teams that ship fast.</h1>
+      <p class="hero-sub">
+        Fixed-scope penetration testing without scanner dumps. Every finding is manually reproduced, hash-evidenced with SHA-256 manifests, and retested after you patch.
+      </p>
+      <div class="btn-row">
+        <a class="btn-primary" href="mailto:calibsec@proton.me?subject=Security%20Audit%20Inquiry">Request a scope</a>
+        <a class="btn-ghost" href="sample-report.html">Read sample report</a>
+      </div>
+    </div>
+
+    <section id="process">
+      <div class="section-top">
+        <div>
+          <span class="kicker">How it works</span>
+          <h2>From scope to sign-off</h2>
+        </div>
+      </div>
+
+      <div class="process-shell">
+        <div class="timeline" role="tablist" aria-label="Engagement stages">
+          <button class="t-item active" onclick="setStage(0, this)" type="button">
+            <span class="t-node">01</span>
+            <div class="t-body">
+              <div class="t-head">
+                <span class="t-title">Scope &amp; Authorization</span>
+                <span class="t-time">Day 1</span>
+              </div>
+              <p class="t-desc">Target domains, API endpoints, user roles, and test window locked in a signed RoE.</p>
+            </div>
+          </button>
+
+          <button class="t-item" onclick="setStage(1, this)" type="button">
+            <span class="t-node">02</span>
+            <div class="t-body">
+              <div class="t-head">
+                <span class="t-title">Manual Assessment</span>
+                <span class="t-time">Days 2–5</span>
+              </div>
+              <p class="t-desc">Authenticated testing across roles covering OWASP Top 10, IDOR, auth bypass, and logic flaws.</p>
+            </div>
+          </button>
+
+          <button class="t-item" onclick="setStage(2, this)" type="button">
+            <span class="t-node">03</span>
+            <div class="t-body">
+              <div class="t-head">
+                <span class="t-title">Verified Reporting</span>
+                <span class="t-time">Delivery</span>
+              </div>
+              <p class="t-desc">Every finding manually reproduced with raw PoCs, CWE mapping, and SHA-256 evidence hashes.</p>
+            </div>
+          </button>
+
+          <button class="t-item" onclick="setStage(3, this)" type="button">
+            <span class="t-node">04</span>
+            <div class="t-body">
+              <div class="t-head">
+                <span class="t-title">Patch Retest</span>
+                <span class="t-time">30 Days</span>
+              </div>
+              <p class="t-desc">Deployed fixes are re-verified and closed out in an updated sign-off report.</p>
+            </div>
+          </button>
+        </div>
+
+        <div class="stage-preview">
+          <div class="preview-bar">
+            <div class="preview-dots"><span></span><span></span><span></span></div>
+            <span id="preview-file">scope.yaml</span>
+          </div>
+          <div class="preview-content" id="preview-body"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="pricing">
+      <div class="section-top">
+        <div>
+          <span class="kicker">Pricing</span>
+          <h2>Transparent, fixed-scope rates</h2>
+        </div>
+        <div class="toggle" role="group" aria-label="Currency">
+          <button id="btn-inr" class="active" onclick="setCurrency('INR')" type="button">INR</button>
+          <button id="btn-usd" onclick="setCurrency('USD')" type="button">USD</button>
+        </div>
+      </div>
+
+      <div class="pricing-grid">
+        <div class="price-card">
+          <div class="plan-top">
+            <span class="plan-name">Startup App Audit</span>
+          </div>
+          <div class="price-amount" data-inr="₹45k – ₹75k" data-usd="$600 – $1,200">₹45k – ₹75k</div>
+          <div class="price-cadence">One-time · 5–7 day turnaround</div>
+          <p class="price-desc">Ideal for seed-stage web apps or standalone APIs preparing for launch.</p>
+          <ul class="features">
+            <li>1 web app or API target</li>
+            <li>Up to 2 user roles</li>
+            <li>SHA-256 evidenced report</li>
+            <li>1 retest round included</li>
+          </ul>
+          <a class="plan-btn" href="mailto:calibsec@proton.me?subject=Startup%20App%20Audit">Book scope</a>
+        </div>
+
+        <div class="price-card featured">
+          <div class="plan-top">
+            <span class="plan-name">SaaS Web + API</span>
+            <span class="badge">Standard</span>
+          </div>
+          <div class="price-amount" data-inr="₹90k – ₹1.5L" data-usd="$1,500 – $3,000">₹90k – ₹1.5L</div>
+          <div class="price-cadence">One-time · 7–10 day turnaround</div>
+          <p class="price-desc">Full coverage for multi-tenant SaaS products with complex permissions.</p>
+          <ul class="features">
+            <li>Web app + REST / GraphQL API</li>
+            <li>Up to 5 user roles</li>
+            <li>Deep business-logic review</li>
+            <li>Executive summary + retest</li>
+          </ul>
+          <a class="plan-btn" href="mailto:calibsec@proton.me?subject=SaaS%20Web%20%2B%20API%20Audit">Book scope</a>
+        </div>
+
+        <div class="price-card">
+          <div class="plan-top">
+            <span class="plan-name">Monthly Retainer</span>
+          </div>
+          <div class="price-amount" data-inr="₹30k – ₹50k" data-usd="$500 – $1,000">₹30k – ₹50k</div>
+          <div class="price-cadence">Per month · cancel anytime</div>
+          <p class="price-desc">Ongoing security review for engineering teams shipping weekly.</p>
+          <ul class="features">
+            <li>Pre-release delta checks</li>
+            <li>New endpoint coverage</li>
+            <li>Priority finding triage</li>
+            <li>Monthly attestation update</li>
+          </ul>
+          <a class="plan-btn" href="mailto:calibsec@proton.me?subject=Monthly%20Retainer">Book scope</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="sample">
+      <div class="banner">
+        <div>
+          <h3>Inspect a sample deliverable</h3>
+          <p>Review the exact format of our assessment report, including technical PoCs, remediation guidance, and the evidence manifest.</p>
+        </div>
+        <a class="btn-ghost" href="sample-report.html">Open sample report</a>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="section-top" style="margin-bottom: 16px;">
+        <div>
+          <span class="kicker">Contact</span>
+          <h2>Ready to schedule a review?</h2>
+        </div>
+      </div>
+      <p class="hero-sub" style="margin-bottom: 24px;">
+        Email your target count, approximate number of endpoints or roles, and your preferred testing window.
+      </p>
+      <a class="btn-primary" href="mailto:calibsec@proton.me?subject=Security%20Audit%20Inquiry">calibsec@proton.me</a>
+    </section>
+  </main>
+
+  <footer class="container">
+    <span class="footer-brand">
+      <img src="cs.png" alt="" />
+      © 2026 CalibSec · Authorized testing only.
+    </span>
+    <a href="mailto:calibsec@proton.me">calibsec@proton.me</a>
+  </footer>
+
+  <script>
+    const stages = [
+      {
+        file: "scope.yaml",
+        html: `<span class="m"># Signed Rules of Engagement</span>
+<span class="k">engagement:</span> ACME-2026-014
+<span class="k">in_scope:</span>
+  - app.client.com
+  - api.client.com/v2/*
+<span class="k">roles:</span>
+  - unauthenticated
+  - standard_user
+  - org_admin
+<span class="k">window:</span> 5 business days
+<span class="k">exclusions:</span> DoS, social engineering`
+      },
+      {
+        file: "checklist.md",
+        html: `<span class="m"># Active Manual Coverage</span>
+[x] Auth &amp; session token handling
+[x] Horizontal / vertical IDOR checks
+[x] Role escalation across endpoints
+[x] SQLi, XSS, SSRF &amp; path traversal
+[x] Rate limits on login / OTP / reset
+[x] Payment &amp; workflow logic tampering
+[x] CORS, CSP &amp; cookie security flags`
+      },
+      {
+        file: "manifest.sha256",
+        html: `<span class="m"># Tamper-evident PoC chain</span>
+<span class="k">finding:</span>  SQL Injection (/user?id)
+<span class="k">severity:</span> High · CWE-89
+<span class="k">evidence:</span> sqli_user_id.curl
+<span class="k">sha256:</span>   3177013ef4e9bc13...
+<span class="k">verified:</span> manual repro confirmed
+
+<span class="m">Zero unverified scanner noise.</span>`
+      },
+      {
+        file: "closure-report.md",
+        html: `<span class="m"># Retest &amp; Sign-Off Summary</span>
+<span class="k">round:</span>    1 of 1 (included)
+<span class="k">window:</span>   30 days post-delivery
+
+<span class="k">High:</span>     2 identified → 2 fixed
+<span class="k">Medium:</span>   3 identified → 3 fixed
+<span class="k">Low:</span>      1 identified → 1 accepted
+
+<span class="k">status:</span>   CLOSED · Clean attestation issued`
+      }
+    ];
+
+    function setStage(idx, btn) {
+      document.querySelectorAll('.t-item').forEach(el => el.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('preview-file').textContent = stages[idx].file;
+      document.getElementById('preview-body').innerHTML = stages[idx].html;
+    }
+
+    function setCurrency(curr) {
+      document.querySelectorAll('.price-amount').forEach(el => {
+        el.textContent = curr === 'INR' ? el.dataset.inr : el.dataset.usd;
+      });
+      document.getElementById('btn-inr').classList.toggle('active', curr === 'INR');
+      document.getElementById('btn-usd').classList.toggle('active', curr === 'USD');
+    }
+
+    setStage(0, document.querySelector('.t-item'));
+  </script>
+</body>
+</html> 

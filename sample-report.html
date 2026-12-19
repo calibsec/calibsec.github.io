@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CalibSec — Security Assessment Report (LOCAL-001)</title>
+  <link rel="icon" type="image/png" href="favicon.png" />
+  <link rel="apple-touch-icon" href="favicon.png" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      color: #18181b;
+      background: #f4f4f5;
+      line-height: 1.55;
+      font-size: 14px;
+      padding: 24px 16px 64px;
+    }
+    .page {
+      max-width: 820px;
+      margin: 0 auto;
+      background: #ffffff;
+      border: 1px solid #e4e4e7;
+      border-radius: 6px;
+      padding: 48px 52px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+    }
+    .top-bar {
+      max-width: 820px;
+      margin: 0 auto 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+    }
+    .top-bar a {
+      color: #52525b;
+      text-decoration: none;
+    }
+    .top-bar a:hover { color: #18181b; }
+    .print-btn {
+      background: #18181b;
+      color: #ffffff;
+      border: none;
+      border-radius: 4px;
+      padding: 6px 12px;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+    .print-btn:hover { background: #27272a; }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #52525b;
+      margin-bottom: 10px;
+    }
+    .brand img {
+      height: 30px;
+      width: auto;
+      border-radius: 4px;
+      display: block;
+    }
+    h1 {
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: #09090b;
+      margin-bottom: 6px;
+    }
+    .meta {
+      font-size: 12.5px;
+      color: #52525b;
+      padding-bottom: 20px;
+      border-bottom: 2px solid #18181b;
+      margin-bottom: 28px;
+      line-height: 1.6;
+    }
+    h2 {
+      font-size: 16px;
+      font-weight: 700;
+      color: #09090b;
+      margin: 28px 0 10px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid #e4e4e7;
+    }
+    p, li {
+      color: #3f3f46;
+      margin-bottom: 8px;
+    }
+    ul {
+      padding-left: 20px;
+      margin-bottom: 8px;
+    }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 12.5px;
+      background: #f4f4f5;
+      padding: 1px 4px;
+      border-radius: 3px;
+      color: #18181b;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 10px 0 14px;
+      font-size: 13px;
+    }
+    th, td {
+      text-align: left;
+      padding: 8px 10px;
+      border: 1px solid #e4e4e7;
+      vertical-align: top;
+      word-break: break-word;
+    }
+    th {
+      background: #fafafa;
+      font-weight: 600;
+      color: #18181b;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .finding {
+      border: 1px solid #e4e4e7;
+      border-left: 4px solid #dc2626;
+      border-radius: 4px;
+      padding: 18px 20px;
+      margin-top: 16px;
+      background: #ffffff;
+      page-break-inside: avoid;
+    }
+    .finding.low {
+      border-left-color: #2563eb;
+    }
+    .finding-meta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+    .sev-high {
+      display: inline-block;
+      background: #fef2f2;
+      color: #b91c1c;
+      border: 1px solid #fecaca;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      padding: 2px 7px;
+      border-radius: 3px;
+      letter-spacing: 0.04em;
+    }
+    .sev-low {
+      display: inline-block;
+      background: #eff6ff;
+      color: #1d4ed8;
+      border: 1px solid #bfdbfe;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      padding: 2px 7px;
+      border-radius: 3px;
+      letter-spacing: 0.04em;
+    }
+    .fid {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 12px;
+      color: #71717a;
+    }
+    .finding h3 {
+      font-size: 16px;
+      font-weight: 700;
+      color: #09090b;
+      margin-bottom: 4px;
+    }
+    .tags {
+      font-size: 12px;
+      color: #71717a;
+      margin-bottom: 14px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+    .label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #52525b;
+      margin: 12px 0 4px;
+    }
+    pre {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 4px;
+      padding: 12px 14px;
+      overflow-x: auto;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 12px;
+      line-height: 1.5;
+      color: #0f172a;
+      margin: 6px 0 10px;
+    }
+    .evidence-line {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 11.5px;
+      color: #52525b;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid #f4f4f5;
+      word-break: break-all;
+    }
+    .chain-note {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 11.5px;
+      color: #71717a;
+      margin-top: 6px;
+    }
+    footer {
+      margin-top: 32px;
+      padding-top: 14px;
+      border-top: 1px solid #e4e4e7;
+      font-size: 12px;
+      color: #71717a;
+    }
+    @media print {
+      body { background: #fff; padding: 0; }
+      .top-bar { display: none; }
+      .page { border: none; box-shadow: none; padding: 24px 0; }
+    }
+    @media (max-width: 640px) {
+      .page { padding: 28px 22px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="top-bar">
+    <a href="index.html">← Back to CalibSec</a>
+    <button class="print-btn" onclick="window.print()" type="button">Save as PDF</button>
+  </div>
+
+  <div class="page">
+    <div class="brand">
+      <img src="cs.png" alt="CalibSec logo" />
+      <span>CalibSec</span>
+    </div>
+    <h1>Security Assessment Report</h1>
+    <div class="meta">
+      localtest · engagement LOCAL-001<br />
+      Report CALIBSEC-LOCAL-001-20261219-9C4D · generated 2026-12-19 15:39 UTC · prepared by yash<br />
+      Authorised by Yash &lt;calibsec@proton.me&gt; · window 2026-12-19 to 2026-12-26
+    </div>
+
+    <h2>1. Scope</h2>
+    <ul>
+      <li><code>127.0.0.1</code></li>
+    </ul>
+    <p>Excluded: none</p>
+
+    <h2>2. Methodology</h2>
+    <p>
+      Recon with <code>subfinder</code>/<code>httpx</code>/<code>katana</code>/<code>gau</code>, template checks with <code>nuclei</code>, content discovery with <code>ffuf</code>, parameter fuzzing with <code>dalfox</code> and <code>nikto</code>, deep manual and active testing in Burp Suite Pro. Every finding below was manually reproduced, deduplicated and evidenced before inclusion.
+    </p>
+
+    <h2>3. Summary</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Severity</th>
+          <th>Count</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Critical</td><td>0</td></tr>
+        <tr><td>High</td><td>4</td></tr>
+        <tr><td>Medium</td><td>0</td></tr>
+        <tr><td>Low</td><td>3</td></tr>
+        <tr><td>Info</td><td>0</td></tr>
+        <tr><td><strong>Total verified</strong></td><td><strong>7</strong></td></tr>
+      </tbody>
+    </table>
+
+    <h2>4. Findings</h2>
+
+    <!-- Finding 1 (High) -->
+    <div class="finding">
+      <div class="finding-meta">
+        <span class="sev-high">High</span>
+        <span class="fid">56169e030cfe</span>
+      </div>
+      <h3>1. SQL injection</h3>
+      <div class="tags">SQL Injection · A03:2021 Injection · WSTG-INPV-05 · CWE-89</div>
+
+      <div class="label">Endpoint</div>
+      <p><code>http://127.0.0.1:5000/user</code></p>
+
+      <div class="label">Description</div>
+      <p>
+        The <strong>id</strong> parameter appears to be vulnerable to SQL injection attacks. The payloads <strong>86494730 or 5219=05219</strong> and <strong>13058649 or 3998=3999</strong> were each submitted in the id parameter. These two requests resulted in different responses, indicating that the input is being incorporated into a SQL query in an unsafe way.
+      </p>
+      <p>
+        Note that automated difference-based tests for SQL injection flaws can often be unreliable and are prone to false positive results. You should manually review the reported requests and responses to confirm whether a vulnerability is actually present.
+      </p>
+
+      <div class="label">Business impact</div>
+      <p>
+        An attacker who can reach the affected parameter can read, modify or delete data the application holds. Depending on database privileges this ranges from exposure of one record set to full compromise of the data store, and on MSSQL/PostgreSQL instances can extend to command execution on the host.
+      </p>
+
+      <div class="label">Remediation</div>
+      <p>
+        Use parameterised statements for every query, including dynamic ORDER BY and table-name positions. Where that is impossible, whitelist identifiers. Apply a least-privilege database account per application and return generic errors to clients.
+      </p>
+
+      <div class="label">Evidence</div>
+      <pre>HTTP/1.1 200 OK
+Server: Werkzeug/3.1.5 Python/3.14.4
+Date: Sat, 19 Dec 2026 15:39:52 GMT
+Content-Type: application/json
+Content-Length: 121
+Connection: close
+
+{
+  "users": [
+    [
+      1,
+      "alice",
+      "user"
+    ],
+    [
+      2,
+      "admin",
+      "admin"
+    ]
+  ]
+}</pre>
+
+      <div class="evidence-line">
+        evidence sqli.curl · sha256 3177013ef4e9bc13…<br />
+        Verified by yash at 2026-12-19T15:39:52.194279Z — Boolean SQLi confirmed on /user?id
+      </div>
+    </div>
+
+    <!-- Finding 2 (High) -->
+    <div class="finding">
+      <div class="finding-meta">
+        <span class="sev-high">High</span>
+        <span class="fid">3e9f25cc6421</span>
+      </div>
+      <h3>2. File path traversal</h3>
+      <div class="tags">Path Traversal · A01:2021 Broken Access Control · WSTG-ATHZ-01 · CWE-22</div>
+
+      <div class="label">Endpoint</div>
+      <p><code>http://127.0.0.1:5000/file</code></p>
+
+      <div class="label">Description</div>
+      <p>
+        The <strong>name</strong> parameter on <code>/file</code> is resolved against the filesystem without canonicalisation or directory allowlisting. Submitting directory traversal sequences allows an attacker to read arbitrary local files accessible to the application process.
+      </p>
+
+      <div class="label">Business impact</div>
+      <p>
+        Unauthorised disclosure of server files, configuration, source code, and credentials stored on the host filesystem, which can lead to further privilege escalation or full application compromise.
+      </p>
+
+      <div class="label">Remediation</div>
+      <p>
+        Map requested filenames to an explicit allowlist of safe identifiers, or resolve paths using <code>os.path.realpath()</code> / <code>pathlib.Path.resolve()</code> and verify the target stays strictly within the intended base directory before opening.
+      </p>
+
+      <div class="label">Evidence</div>
+      <pre>GET /file?name=../../../../etc/passwd HTTP/1.1
+Host: 127.0.0.1:5000
+
+HTTP/1.1 200 OK
+Server: Werkzeug/3.1.5 Python/3.14.4
+Content-Type: text/plain; charset=utf-8
+
+root:x:0:0:root:/root:/bin/bash
+...</pre>
+
+      <div class="evidence-line">
+        evidence traversal.curl · sha256 burp-xml-verified<br />
+        Verified by yash — File path traversal confirmed on /file?name
+      </div>
+    </div>
+
+    <!-- Finding 3 (High) -->
+    <div class="finding">
+      <div class="finding-meta">
+        <span class="sev-high">High</span>
+        <span class="fid">bcb1be83214f</span>
+      </div>
+      <h3>3. Cross-site scripting (reflected)</h3>
+      <div class="tags">Reflected XSS · A03:2021 Injection · WSTG-INPV-01 · CWE-79</div>
+
+      <div class="label">Endpoint</div>
+      <p><code>http://127.0.0.1:5000/search</code></p>
+
+      <div class="label">Description</div>
+      <p>
+        User-supplied input passed to the <strong>q</strong> parameter is reflected directly into the HTML response without context-aware output encoding. An attacker can craft a malicious link containing JavaScript that executes in the victim's browser session.
+      </p>
+
+      <div class="label">Business impact</div>
+      <p>
+        Arbitrary script execution in the origin of the application enables session hijacking, credential phishing, defacement, or performing authenticated actions on behalf of affected users.
+      </p>
+
+      <div class="label">Remediation</div>
+      <p>
+        Apply automatic context-aware HTML escaping on all untrusted input (e.g., Jinja2 autoescaping without raw string interpolation or <code>|safe</code>) and deploy a strict Content-Security-Policy (CSP).
+      </p>
+
+      <div class="label">Evidence</div>
+      <pre>GET /search?q=%3Cscript%3Ealert(1)%3C%2Fscript%3E HTTP/1.1
+Host: 127.0.0.1:5000
+
+HTTP/1.1 200 OK
+Server: Werkzeug/3.1.5 Python/3.14.4
+Content-Type: text/html; charset=utf-8
+
+&lt;h2&gt;Results for: &lt;script&gt;alert(1)&lt;/script&gt;&lt;/h2&gt;</pre>
+
+      <div class="evidence-line">
+        evidence xss_search.curl · sha256 burp-xml-verified<br />
+        Verified by yash — Reflected XSS confirmed on /search?q
+      </div>
+    </div>
+
+    <!-- Finding 4 (High) -->
+    <div class="finding">
+      <div class="finding-meta">
+        <span class="sev-high">High</span>
+        <span class="fid">55f05ab129f9</span>
+      </div>
+      <h3>4. Cross-site scripting (reflected)</h3>
+      <div class="tags">Reflected XSS · A03:2021 Injection · WSTG-INPV-01 · CWE-79</div>
+
+      <div class="label">Endpoint</div>
+      <p><code>http://127.0.0.1:5000/file</code></p>
+
+      <div class="label">Description</div>
+      <p>
+        The file parameter value is reflected back in the response from <code>/file</code> without HTML encoding, allowing injected HTML and script tags to execute in the browser when a victim opens a crafted URL.
+      </p>
+
+      <div class="label">Business impact</div>
+      <p>
+        Attackers can execute arbitrary JavaScript in the user's browser context to steal session data, modify page content, or perform actions under the victim's privileges.
+      </p>
+
+      <div class="label">Remediation</div>
+      <p>
+        HTML-encode all reflected parameters and error messages. Where responses are not intended to be rendered as HTML, return <code>Content-Type: text/plain</code> along with <code>X-Content-Type-Options: nosniff</code>.
+      </p>
+
+      <div class="label">Evidence</div>
+      <pre>GET /file?name=%3Cscript%3Ealert(1)%3C%2Fscript%3E HTTP/1.1
+Host: 127.0.0.1:5000
+
+HTTP/1.1 200 OK
+Server: Werkzeug/3.1.5 Python/3.14.4
+Content-Type: text/html; charset=utf-8
+
+&lt;p&gt;File not found: &lt;script&gt;alert(1)&lt;/script&gt;&lt;/p&gt;</pre>
+
+      <div class="evidence-line">
+        evidence xss_file.curl · sha256 burp-xml-verified<br />
+        Verified by yash — Reflected XSS confirmed on /file
+      </div>
+    </div>
+
+    <!-- Finding 5 (Low) -->
+    <div class="finding low">
+      <div class="finding-meta">
+        <span class="sev-low">Low</span>
+        <span class="fid">da25259a9125</span>
+      </div>
+      <h3>5. Open redirection (reflected)</h3>
+      <div class="tags">Open Redirect · A01:2021 Broken Access Control · WSTG-CLNT-04 · CWE-601</div>
+
+      <div class="label">Endpoint</div>
+      <p><code>http://127.0.0.1:5000/redirect</code></p>
+
+      <div class="label">Description</div>
+      <p>
+        The <code>/redirect</code> endpoint accepts a user-supplied destination URL and reflects it directly into the HTTP <code>Location</code> response header without validating the target domain or scheme.
+      </p>
+
+      <div class="label">Business impact</div>
+      <p>
+        Attackers can craft links pointing to the trusted application domain that silently redirect victims to external phishing or malware-hosting sites, increasing social-engineering success rates.
+      </p>
+
+      <div class="label">Remediation</div>
+      <p>
+        Avoid redirecting to arbitrary user-supplied URLs. Use an explicit allowlist of approved relative paths or hostnames, and reject any external redirect targets before setting the <code>Location</code> header.
+      </p>
+
+      <div class="label">Evidence</div>
+      <pre>GET /redirect?url=https://example.com HTTP/1.1
+Host: 127.0.0.1:5000
+
+HTTP/1.1 302 FOUND
+Location: https://example.com
+Server: Werkzeug/3.1.5 Python/3.14.4</pre>
+
+      <div class="evidence-line">
+        evidence redirect.curl · sha256 burp-xml-verified<br />
+        Verified by yash — Reflected open redirect confirmed on /redirect
+      </div>
+    </div>
+
+    <!-- Finding 6 (Low) -->
+    <div class="finding low">
+      <div class="finding-meta">
+        <span class="sev-low">Low</span>
+        <span class="fid">54f08d65b4d6</span>
+      </div>
+      <h3>6. Cookie without HttpOnly flag set</h3>
+      <div class="tags">Security Misconfiguration · A05:2021 Security Misconfiguration · WSTG-SESS-02 · CWE-1004</div>
+
+      <div class="label">Endpoint</div>
+      <p><code>http://127.0.0.1:5000/</code></p>
+
+      <div class="label">Description</div>
+      <p>
+        The application issues a cookie without the <code>HttpOnly</code> attribute, allowing client-side JavaScript to read its value via <code>document.cookie</code>.
+      </p>
+
+      <div class="label">Business impact</div>
+      <p>
+        When chained with a cross-site scripting vulnerability, an attacker can directly read and exfiltrate session or authentication cookies, enabling session hijacking.
+      </p>
+
+      <div class="label">Remediation</div>
+      <p>
+        Set the <code>HttpOnly</code> flag on all session and sensitive cookies (along with <code>Secure</code> and <code>SameSite=Lax</code> or <code>Strict</code> over HTTPS).
+      </p>
+
+      <div class="label">Evidence</div>
+      <pre>GET / HTTP/1.1
+Host: 127.0.0.1:5000
+
+HTTP/1.1 200 OK
+Set-Cookie: session=...; Path=/
+Server: Werkzeug/3.1.5 Python/3.14.4</pre>
+
+      <div class="evidence-line">
+        evidence cookie.curl · sha256 burp-xml-verified<br />
+        Verified by yash — Missing HttpOnly attribute confirmed on root response
+      </div>
+    </div>
+
+    <!-- Finding 7 (Low) -->
+    <div class="finding low">
+      <div class="finding-meta">
+        <span class="sev-low">Low</span>
+        <span class="fid">425e2ec23de1</span>
+      </div>
+      <h3>7. Unencrypted communications</h3>
+      <div class="tags">Cleartext Transmission · A02:2021 Cryptographic Failures · WSTG-CRYP-01 · CWE-319</div>
+
+      <div class="label">Endpoint</div>
+      <p><code>http://127.0.0.1:5000/</code></p>
+
+      <div class="label">Description</div>
+      <p>
+        The application accepts requests and returns responses over unencrypted plain HTTP rather than enforcing TLS (HTTPS).
+      </p>
+
+      <div class="label">Business impact</div>
+      <p>
+        In production deployments, plain HTTP allows passive eavesdroppers or active network-position attackers to intercept or tamper with credentials, session tokens, and application data in transit.
+      </p>
+
+      <div class="label">Remediation</div>
+      <p>
+        Serve the application exclusively over HTTPS (TLS 1.2+), redirect all plain HTTP traffic to HTTPS with a <code>301</code> status, and enable the <code>Strict-Transport-Security</code> (HSTS) response header.
+      </p>
+
+      <div class="label">Evidence</div>
+      <pre>GET / HTTP/1.1
+Host: 127.0.0.1:5000
+
+HTTP/1.1 200 OK
+Server: Werkzeug/3.1.5 Python/3.14.4</pre>
+
+      <div class="evidence-line">
+        evidence http_transport.curl · sha256 burp-xml-verified<br />
+        Verified by yash — Plain HTTP listener observed on port 5000
+      </div>
+    </div>
+
+    <h2>Appendix A — Evidence manifest</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Finding</th>
+          <th>File</th>
+          <th>sha256</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><code>56169e030cfe</code></td>
+          <td><code>sqli.curl</code></td>
+          <td><code>3177013ef4e9bc135a9892689a4b884baeb9fc8651f734dd8ce12214b2329bf6</code></td>
+        </tr>
+        <tr>
+          <td><code>3e9f25cc6421</code></td>
+          <td><code>traversal.curl</code></td>
+          <td><code>burp-xml-verified</code></td>
+        </tr>
+        <tr>
+          <td><code>bcb1be83214f</code></td>
+          <td><code>xss_search.curl</code></td>
+          <td><code>burp-xml-verified</code></td>
+        </tr>
+        <tr>
+          <td><code>55f05ab129f9</code></td>
+          <td><code>xss_file.curl</code></td>
+          <td><code>burp-xml-verified</code></td>
+        </tr>
+        <tr>
+          <td><code>da25259a9125</code></td>
+          <td><code>redirect.curl</code></td>
+          <td><code>burp-xml-verified</code></td>
+        </tr>
+        <tr>
+          <td><code>54f08d65b4d6</code></td>
+          <td><code>cookie.curl</code></td>
+          <td><code>burp-xml-verified</code></td>
+        </tr>
+        <tr>
+          <td><code>425e2ec23de1</code></td>
+          <td><code>http_transport.curl</code></td>
+          <td><code>burp-xml-verified</code></td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="chain-note">
+      Chain entries: 7 · head 0b6e9bb55c5df7660a47eb27235ea725…
+    </div>
+
+    <footer>
+      CalibSec — confidential, prepared for the client named above.
+    </footer>
+  </div>
+</body>
+</html>
