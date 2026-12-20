@@ -4,9 +4,42 @@
   <meta charset="UTF-8" />
   <meta name="google-site-verification" content="qWc--vuWCTUy1Bhn7V6DOs4MHCZd_JIYDeGvNMcqMjA" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CalibSec — Web & API Security Audits</title>
+  <title>CalibSec — Web &amp; API Security Audits</title>
+  <meta name="description" content="Fixed-scope manual web and API security audits for early-stage SaaS startups. Every finding is manually reproduced, SHA-256 evidenced, and retested after you patch." />
+  <link rel="canonical" href="https://calibsec.github.io/" />
   <link rel="icon" type="image/png" href="favicon.png" />
   <link rel="apple-touch-icon" href="favicon.png" />
+
+  <!-- Open Graph / X Card -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://calibsec.github.io/" />
+  <meta property="og:title" content="CalibSec — Web &amp; API Security Audits" />
+  <meta property="og:description" content="Fixed-scope manual web and API penetration testing without scanner dumps. SHA-256 evidenced findings and free retests." />
+  <meta property="og:image" content="https://calibsec.github.io/cs.png" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:site" content="@calibsec" />
+  <meta name="twitter:title" content="CalibSec — Web &amp; API Security Audits" />
+  <meta name="twitter:description" content="Fixed-scope manual web and API security audits for early-stage SaaS startups." />
+  <meta name="twitter:image" content="https://calibsec.github.io/cs.png" />
+
+  <!-- Organization JSON-LD Schema -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "CalibSec",
+    "url": "https://calibsec.github.io",
+    "logo": "https://calibsec.github.io/cs.png",
+    "email": "calibsec@proton.me",
+    "description": "Fixed-scope manual web and API security audits for early-stage SaaS startups. Reproducible PoCs, SHA-256 evidence manifests, clear remediation, and free retests.",
+    "sameAs": [
+      "https://github.com/calibsec",
+      "https://x.com/calibsec",
+      "https://www.linkedin.com/company/calibsec"
+    ]
+  }
+  </script>
+
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
@@ -588,6 +621,13 @@
       opacity: 0.85;
     }
 
+    .footer-links {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
     footer a {
       color: var(--text-secondary);
       text-decoration: none;
@@ -792,7 +832,12 @@
       <img src="cs.png" alt="" />
       © 2026 CalibSec · Authorized testing only.
     </span>
-    <a href="mailto:calibsec@proton.me">calibsec@proton.me</a>
+    <div class="footer-links">
+      <a href="https://github.com/calibsec" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a href="https://x.com/calibsec" target="_blank" rel="noopener noreferrer">X</a>
+      <a href="https://www.linkedin.com/company/calibsec" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      <a href="mailto:calibsec@proton.me">calibsec@proton.me</a>
+    </div>
   </footer>
 
   <script>
@@ -802,12 +847,12 @@
         html: `<span class="m"># Signed Rules of Engagement</span>
 <span class="k">engagement:</span> ACME-2026-014
 <span class="k">in_scope:</span>
-  - app.client.com
-  - api.client.com/v2/*
+- app.client.com
+- api.client.com/v2/*
 <span class="k">roles:</span>
-  - unauthenticated
-  - standard_user
-  - org_admin
+- unauthenticated
+- standard_user
+- org_admin
 <span class="k">window:</span> 5 business days
 <span class="k">exclusions:</span> DoS, social engineering`
       },
@@ -865,4 +910,4 @@
     setStage(0, document.querySelector('.t-item'));
   </script>
 </body>
-</html> 
+</html>
