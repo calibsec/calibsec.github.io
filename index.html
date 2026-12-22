@@ -40,6 +40,80 @@
   }
   </script>
 
+  <!-- FAQPage JSON-LD Schema for Google & AI Search -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "What is CalibSec?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "CalibSec is an independent, manual-first web and API security auditing consultancy for early-stage SaaS startups and engineering teams. We deliver fixed-scope penetration tests with reproducible PoCs, SHA-256 evidence manifests, and a free retest after you patch."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How is CalibSec different from automated vulnerability scanners?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Automated scanners dump hundreds of noisy alerts and miss real-world logic flaws. CalibSec manually tests authentication, authorization, multi-tenant IDOR/BOLA, business logic, and API workflows across user roles. Every finding in our report is manually reproduced before delivery."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What does a typical web or API audit cover?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "We test authenticated and unauthenticated attack surfaces covering OWASP Top 10, broken object-level authorization (IDOR/BOLA), privilege escalation, session and OAuth flaws, SQLi, XSS, SSRF, rate limiting, webhook validation, and payment or workflow logic tampering."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How much does a CalibSec audit cost?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Engagements are fixed-scope with transparent pricing. Startup App Audits start at $600–$1,200 (₹45k–₹75k), SaaS Web + API audits are $1,500–$3,000 (₹90k–₹1.5L), and Monthly Retainers are $500–$1,000/month (₹30k–₹50k/month). Reach out via email to lock in scope."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How long does an audit take?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Most Startup App Audits are delivered in 5–7 business days from kickoff, and full multi-tenant SaaS Web + API audits take 7–10 business days. Retests are included within 30 days of report delivery."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What is a SHA-256 evidence manifest?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Every verified proof-of-concept artifact (raw HTTP requests, cURL commands, screenshots, and outputs) is cryptographically hashed with SHA-256 and recorded in a manifest. This creates a tamper-evident chain of proof for your engineering team and enterprise customer reviews."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Do you include a retest after we fix the issues?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. One full patch-verification retest round is included within 30 days of delivery. Once deployed fixes are confirmed, we issue an updated closure and sign-off report."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How do you handle authorization and confidential data?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "All testing is strictly authorized under a signed Rules of Engagement (RoE) defining exact in-scope domains, API endpoints, roles, and exclusions. We never test production systems without permission, avoid disruptive techniques like DoS, and keep all findings strictly confidential."
+        }
+      }
+    ]
+  }
+  </script>
+
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
@@ -641,6 +715,107 @@
       max-width: 480px;
     }
 
+    /* FAQ Split Layout */
+    .faq-grid {
+      display: grid;
+      grid-template-columns: 0.85fr 1.55fr;
+      gap: 48px;
+      align-items: start;
+    }
+
+    .faq-intro {
+      position: sticky;
+      top: 92px;
+    }
+
+    .faq-kicker {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-tertiary);
+      display: block;
+      margin-bottom: 12px;
+    }
+
+    .faq-intro h2 {
+      font-size: clamp(2rem, 3.6vw, 2.5rem);
+      letter-spacing: -0.035em;
+      margin-bottom: 12px;
+    }
+
+    .faq-intro p {
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+
+    .faq-intro a {
+      color: var(--text);
+      text-decoration: underline;
+      text-decoration-color: rgba(255, 255, 255, 0.35);
+      text-underline-offset: 4px;
+      transition: text-decoration-color 0.15s ease;
+    }
+
+    .faq-intro a:hover {
+      text-decoration-color: var(--text);
+    }
+
+    .faq-list {
+      border-top: 1px solid var(--border);
+    }
+
+    .faq-item {
+      border-bottom: 1px solid var(--border);
+    }
+
+    .faq-item summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 22px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      font-family: var(--font-display);
+      font-size: 1rem;
+      font-weight: 500;
+      letter-spacing: -0.015em;
+      color: var(--text);
+      transition: color 0.18s ease;
+    }
+
+    .faq-item summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .faq-item summary:hover {
+      color: #ffffff;
+    }
+
+    .faq-plus {
+      flex-shrink: 0;
+      font-family: var(--font-mono);
+      font-size: 1.2rem;
+      font-weight: 400;
+      line-height: 1;
+      color: var(--text-tertiary);
+      transition: transform 0.22s ease, color 0.18s ease;
+    }
+
+    .faq-item[open] .faq-plus {
+      transform: rotate(45deg);
+      color: var(--text);
+    }
+
+    .faq-answer {
+      padding: 0 36px 22px 0;
+      font-size: 0.9rem;
+      line-height: 1.65;
+      color: var(--text-secondary);
+    }
+
     /* Footer */
     footer {
       border-top: 1px solid var(--border);
@@ -751,6 +926,8 @@
       .process-shell { grid-template-columns: 1fr; }
       .stage-preview { position: static; }
       .pricing-grid { grid-template-columns: 1fr; }
+      .faq-grid { grid-template-columns: 1fr; gap: 28px; }
+      .faq-intro { position: static; }
       .footer-grid { grid-template-columns: 1fr; gap: 36px; }
       .hero { padding: 76px 0 60px; }
       nav a:not(.nav-cta) { display: none; }
@@ -771,6 +948,7 @@
         <a href="#process">Process</a>
         <a href="#pricing">Pricing</a>
         <a href="#sample">Sample</a>
+        <a href="#faq">FAQ</a>
         <a class="nav-cta" href="mailto:calibsec@proton.me?subject=Security%20Audit%20Inquiry">Request scope</a>
       </nav>
     </div>
@@ -927,6 +1105,58 @@
       </div>
     </section>
 
+    <section id="faq" class="reveal">
+      <div class="faq-grid">
+        <div class="faq-intro">
+          <span class="faq-kicker">FAQ</span>
+          <h2>Questions</h2>
+          <p>Can&rsquo;t find your answer? <a href="mailto:calibsec@proton.me?subject=Security%20Audit%20Question">calibsec@proton.me</a></p>
+        </div>
+
+        <div class="faq-list">
+          <details class="faq-item">
+            <summary>What is CalibSec?<span class="faq-plus">+</span></summary>
+            <div class="faq-answer">CalibSec is an independent, manual-first web and API security auditing consultancy for early-stage SaaS startups and engineering teams. We deliver fixed-scope penetration tests with reproducible PoCs, SHA-256 evidence manifests, and a free retest after you patch.</div>
+          </details>
+
+          <details class="faq-item">
+            <summary>How is CalibSec different from automated vulnerability scanners?<span class="faq-plus">+</span></summary>
+            <div class="faq-answer">Automated scanners dump hundreds of noisy alerts and miss real-world logic flaws. CalibSec manually tests authentication, authorization, multi-tenant IDOR/BOLA, business logic, and API workflows across user roles. Every finding in our report is manually reproduced before delivery.</div>
+          </details>
+
+          <details class="faq-item">
+            <summary>What does a typical web or API audit cover?<span class="faq-plus">+</span></summary>
+            <div class="faq-answer">We test authenticated and unauthenticated attack surfaces covering OWASP Top 10, broken object-level authorization (IDOR/BOLA), privilege escalation, session and OAuth flaws, SQLi, XSS, SSRF, rate limiting, webhook validation, and payment or workflow logic tampering.</div>
+          </details>
+
+          <details class="faq-item">
+            <summary>How much does a CalibSec audit cost?<span class="faq-plus">+</span></summary>
+            <div class="faq-answer">Engagements are fixed-scope with transparent pricing. Startup App Audits are $600–$1,200 (₹45k–₹75k), SaaS Web + API audits are $1,500–$3,000 (₹90k–₹1.5L), and Monthly Retainers are $500–$1,000/month (₹30k–₹50k/month). Reach out via email to lock in scope.</div>
+          </details>
+
+          <details class="faq-item">
+            <summary>How long does an audit take?<span class="faq-plus">+</span></summary>
+            <div class="faq-answer">Most Startup App Audits are delivered in 5–7 business days from kickoff, and full multi-tenant SaaS Web + API audits take 7–10 business days. Retests are included within 30 days of report delivery.</div>
+          </details>
+
+          <details class="faq-item">
+            <summary>What is a SHA-256 evidence manifest?<span class="faq-plus">+</span></summary>
+            <div class="faq-answer">Every verified proof-of-concept artifact (raw HTTP requests, cURL commands, screenshots, and outputs) is cryptographically hashed with SHA-256 and recorded in a manifest. This creates a tamper-evident chain of proof for your engineering team and enterprise customer reviews.</div>
+          </details>
+
+          <details class="faq-item">
+            <summary>Do you include a retest after we fix the issues?<span class="faq-plus">+</span></summary>
+            <div class="faq-answer">Yes. One full patch-verification retest round is included within 30 days of delivery. Once deployed fixes are confirmed, we issue an updated closure and sign-off report.</div>
+          </details>
+
+          <details class="faq-item">
+            <summary>How do you handle authorization and confidential data?<span class="faq-plus">+</span></summary>
+            <div class="faq-answer">All testing is strictly authorized under a signed Rules of Engagement (RoE) defining exact in-scope domains, API endpoints, roles, and exclusions. We never test production systems without permission, avoid disruptive techniques like DoS, and keep all findings strictly confidential.</div>
+          </details>
+        </div>
+      </div>
+    </section>
+
     <section id="contact" class="reveal">
       <div class="section-top" style="margin-bottom: 16px;">
         <div>
@@ -975,6 +1205,7 @@
             <li><a href="#">Home</a></li>
             <li><a href="#process">Process</a></li>
             <li><a href="#pricing">Pricing</a></li>
+            <li><a href="#faq">FAQ</a></li>
             <li><a href="#contact">Contact</a></li>
           </ul>
         </div>
